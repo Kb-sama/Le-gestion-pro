@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gestio Pro</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<script>
+  // mot de passe avant de charger l'interface
+  const pass = prompt("Entrez le mot de passe pour ouvrir Gestio Pro :");
+  if (pass !== "8663") {
+    alert("Mot de passe incorrect — accès refusé.");
+    document.documentElement.innerHTML = "<p style='padding:20px;font-family:Arial;'>Accès refusé.</p>";
+    throw "Accès refusé";
+  }
+</script>
+
+<header>
+  <div class="title">Gestio Pro</div>
+  <nav>
+    <button data-tab="boutique" class="tab-btn active">🏪 Boutique</button>
+    <button data-tab="maison" class="tab-btn">🏠 Maison</button>
+    <button data-tab="bilan" class="tab-btn">📊 Bilan</button>
+    <button data-tab="calendrier" class="tab-btn">📅 Calendrier</button>
+  </nav>
+</header>
+
+<main>
+  <!-- BOUTIQUE -->
+  <section id="boutique" class="tab">
+    <h2>Boutique</h2>
+
+    <div class="stats-row">
+      <div class="stat card">Revenus<br><strong id="revenus">0 FCFA</strong></div>
+      <div class="stat card">Stock total<br><strong id="stockTotal">0 articles</strong></div>
+      <div class="stat card">Capital investi<br><strong id="capital">0 FCFA</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>Ajouter un produit</h3>
+      <form id="productForm">
+        <label>Nom</label>
+        <input id="pName" required />
+        <label>Prix unitaire (FCFA)</label>
+        <input id="pPrice" type="number" required />
+        <label>Quantité</label>
+        <input id="pQty" type="number" required />
+        <label>Catégorie</label>
+        <input id="pCat" />
+        <label>Image (galerie / appareil)</label>
+        <input id="pImage" type="file" accept="image/*" />
+        <img id="pPreview" class="preview" alt="" style="display:none" />
+        <button type="submit" class="action">Ajouter le produit</button>
+      </form>
+    </div>
+
+    <h3>Produits</h3>
+    <div id="productList"></div>
+
+    <h3>Graphique ventes</h3>
+    <canvas id="salesChart"></canvas>
+    <div class="actions-row">
+      <button id="exportVentes" class="action small">📥 Export Ventes CSV</button>
+    </div>
+  </section>
+
+  <!-- MAISON -->
+  <section id="maison" class="tab" style="display:none;">
+    <h2>Maison</h2>
+
+    <div class="stats-row">
+      <div class="stat card">Dépenses<br><strong id="depenses">0 FCFA</strong></div>
+      <div class="stat card">Solde (compte)<br><strong id="solde">0 FCFA</strong></div>
+      <div class="stat card">Factures non payées<br><strong id="billsAlert">0</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>Ajouter dépense / facture</h3>
+      <form id="expenseForm">
+        <label>Montant (FCFA)</label>
+        <input id="eMontant" type="number" required />
+        <label>Motif</label>
+        <input id="eMotif" />
+        <label>Date d'échéance (YYYY-MM-DD)</label>
+        <input id="eDate" type="date" />
+        <label>Déjà payée ?</label>
+        <select id="ePayee"><option value="false">Non</option><option value="true">Oui</option></select>
+        <label>Image (facture/photo)</label>
+        <input id="eImage" type="file" accept="image/*" />
+        <img id="ePreview" class="preview" alt="" style="display:none" />
+        <button type="submit" class="action">Ajouter dépense/facture</button>
+      </form>
+    </div>
+
+    <h3>Historique dépenses & factures</h3>
+    <div id="expenseList"></div>
+    <div class="actions-row">
+      <button id="exportDep" class="action small">📥 Export Dépenses CSV</button>
+    </div>
+  </section>
+
+  <!-- BILAN -->
+  <section id="bilan" class="tab" style="display:none;">
+    <h2>Bilan Mensuel</h2>
+    <div class="stats-row">
+      <div class="stat card">Revenus Boutique<br><strong id="bilanRevenus">0 FCFA</strong></div>
+      <div class="stat card">Capital investi<br><strong id="bilanCapital">0 FCFA</strong></div>
+      <div class="stat card">Dépenses Maison<br><strong id="bilanDepenses">0 FCFA</strong></div>
+      <div class="stat card">Bilan net<br><strong id="bilanNet">0 FCFA</strong></div>
+    </div>
+
+    <h3>Valeur du stock restant</h3>
+    <div id="stockValue" class="card"></div>
+
+    <h3>Graphique comparatif</h3>
+    <canvas id="bilanChart"></canvas>
+
+    <div class="actions-row">
+      <button id="exportBilan" class="action small">📥 Export Bilan CSV</button>
+    </div>
+  </section>
+
+  <!-- CALENDRIER -->
+  <section id="calendrier" class="tab" style="display:none;">
+    <h2>Calendrier des factures</h2>
+    <div id="calendarControls" class="card">
+      <button id="prevMonth" class="small">◀</button>
+      <strong id="monthLabel"></strong>
+      <button id="nextMonth" class="small">▶</button>
+      <p style="margin-top:8px">Clique sur un jour pour voir / ajouter des factures.</p>
+    </div>
+    <div id="calendarGrid" class="calendar-grid card"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

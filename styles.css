@@ -1,0 +1,43 @@
+:root{
+  --primary:#40739e;
+  --accent:#44bd32;
+  --bg:#f5f6fa;
+  --card:#ffffff;
+  --danger:#e84118;
+  --warn:orange;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--primary);color:#fff;position:sticky;top:0;z-index:20}
+header .title{font-weight:700}
+nav{display:flex;gap:6px}
+nav button{background:none;border:none;color:#fff;padding:6px 10px;border-radius:6px;font-size:15px;cursor:pointer}
+nav button.active{border-bottom:3px solid var(--accent)}
+main{padding:12px;max-width:980px;margin:0 auto}
+.card{background:var(--card);padding:12px;border-radius:10px;margin-bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.preview{max-width:120px;margin-top:8px;border-radius:8px;display:block}
+/* stats */
+.stats-row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:150px;padding:10px;text-align:center}
+.stat strong{display:block;margin-top:8px;font-size:18px}
+/* product list */
+#productList{display:flex;flex-direction:column;gap:8px}
+.product-item{display:flex;gap:10px;align-items:center}
+.product-item img{width:70px;height:70px;border-radius:8px;object-fit:cover}
+.product-info{flex:1}
+.small{padding:6px 8px;font-size:14px}
+.action{background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer;margin-top:8px}
+.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* calendar */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:8px}
+.calendar-day{background:#fff;border-radius:8px;padding:8px;min-height:70px;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.calendar-day header{font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.event{display:block;padding:4px;margin-top:4px;border-radius:6px;font-size:13px}
+.event.paid{background:#e8f9ed;color:green}
+.event.imminent{background:#fff4e0;color:orange}
+.event.overdue{background:#ffe6e6;color:var(--danger)}
+/* responsive */
+@media (max-width:520px){
+  .stats-row{flex-direction:column}
+  .calendar-grid{grid-template-columns:repeat(7,calc(100%/7))}
+}
